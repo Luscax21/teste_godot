@@ -7,16 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    
+      # 1. Baixa o seu código
       - name: Checkout
         uses: actions/checkout@v4
         
+      # 2. Instala o Godot (USANDO A ACTION CORRETA E MODERNA)
       - name: Set up Godot
-        uses: abarichello/godot-ci@v0.12 
+        uses: godot-ci/godot-ci@v4
         with:
-          godot-version: 4.3
-          headless: true
+          godot_version: 4.3
           
-     
+      # 3. Executa a sua cena de testes
       - name: Run Unit Tests
         run: godot --headless --path . res://TestRunner.tscn
