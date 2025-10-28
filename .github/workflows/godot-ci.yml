@@ -11,11 +11,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         
-      # 2. Instala o Godot (USANDO A ACTION CORRETA E MODERNA)
+      # 2. Instala o Godot (USANDO UMA ACTION SIMPLES E CONFIÁVEL)
       - name: Set up Godot
-        uses: godot-ci/godot-ci@v4
+        uses: ivang-rs/setup-godot@v4
         with:
-          godot_version: 4.3
+          godot-version: 4.3.stable # Esta action prefere a string de versão completa
           
       # 3. Executa a sua cena de testes
       - name: Run Unit Tests
