@@ -1,0 +1,20 @@
+name: Godot CI - Testes Unitários
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Godot
+        uses: abarichello/godot-ci@v0.10.0
+        with:
+          godot-version: 4.3
+          headless: true
+
+      - name: Run Unit Tests
+        run: godot --headless --path . res://TestRunner.tscn
